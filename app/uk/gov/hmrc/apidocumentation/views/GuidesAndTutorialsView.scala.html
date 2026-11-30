@@ -33,7 +33,7 @@
         <div class="govuk-grid-column-three-quarters">
             <h1 class="govuk-heading-l govuk-!-margin-bottom-5">Guides and tutorials</h1>
             <p class="govuk-body-l govuk-!-margin-bottom-0">
-                Guidance you need to build and support software using our APIs, from getting started to production use.
+                Find guides, tutorials and detailed reference documentation to help you understand and use our APIs.
             </p>
         </div>
     </div>
@@ -50,13 +50,13 @@
         <div class="govuk-grid-column-one-third">
             <a href="@controllers.routes.DocumentationController.tutorialsPage().url" class="app-card">
                 <h2 class="govuk-heading-s app-card__heading">Tutorials</h2>
-                <p class="govuk-body">Step-by-step guides to help you integrate and test your software.</p>
+                <p class="govuk-body">Tutorials to help you integrate with our REST APIs.</p>
             </a>
         </div>
         <div class="govuk-grid-column-one-third">
-            <a href="@controllers.routes.DocumentationController.technologiesPage().url" class="app-card">
-                <h2 class="govuk-heading-s app-card__heading">Our API technologies</h2>
-                <p class="govuk-body">Learn about HMRC's API architecture, authorisation and supported standards.</p>
+            <a href="@controllers.routes.RedirectController.redirectToFraudPreventionGuide().url" class="app-card">
+                <h2 class="govuk-heading-s app-card__heading">Send fraud prevention data</h2>
+                <p class="govuk-body">Learn about the audit data you must send when using Making Tax Digital APIs.</p>
             </a>
         </div>
     </div>
@@ -65,6 +65,18 @@
             <a href="@controllers.routes.DocumentationController.termsOfUsePage().url" class="app-card">
                 <h2 class="govuk-heading-s app-card__heading">Terms of use</h2>
                 <p class="govuk-body">Read the terms you must agree to before accessing HMRC's production environment.</p>
+            </a>
+        </div>
+        <div class="govuk-grid-column-one-third">
+            <a href="@controllers.routes.DocumentationController.technologiesPage().url" class="app-card">
+                <h2 class="govuk-heading-s app-card__heading">Our API technologies</h2>
+                <p class="govuk-body">Learn about HMRC's API architecture, authorisation and supported standards.</p>
+            </a>
+        </div>
+        <div class="govuk-grid-column-one-third">
+            <a href="@controllers.routes.DocumentationController.nameGuidelinesPage().url" class="app-card">
+                <h2 class="govuk-heading-s app-card__heading">Application naming guidelines</h2>
+                <p class="govuk-body">Learn about the naming standards for production applications.</p>
             </a>
         </div>
     </div>

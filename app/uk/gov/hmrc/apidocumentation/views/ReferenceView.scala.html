@@ -27,18 +27,32 @@
 @govUkWrapper(
     pageTitle = Some(pageAttributes.title),
     leftNav = Some(partials.sectionNavigation("Reference guide", Seq(
-        SidebarLink("Browser support for OAuth 2.0", "#oauth-2.0-browser-support"),
-        SidebarLink("Redirect URIs", "#redirect-uris"),
-        SidebarLink("Scopes", "#scopes"),
-        SidebarLink("Errors", "#errors"),
-        SidebarLink("HTTP redirection", "#http-redirection"),
-        SidebarLink("Versioning", "#versioning"),
-        SidebarLink("TLS standards", "#tls"),
-        SidebarLink("Cross-origin resource sharing (CORS)", "#cors"),
-        SidebarLink("Rate limiting", "#rate-limiting"),
-        SidebarLink("IP allow list", "#ip-allow-list"),
-        SidebarLink("Common data types", "#common-data-types"),
-        SidebarLink("Fraud prevention data", "#fraud-prevention")
+        SidebarLink("Authentication and authorisation", "#authentication", Seq(
+            SidebarLink("Browser support for OAuth 2.0", "#oauth-2.0-browser-support"),
+            SidebarLink("Redirect URIs", "#redirect-uris"),
+            SidebarLink("Scopes", "#scopes")
+        )),
+        SidebarLink("Behaviour and standards", "#behaviour", Seq(
+            SidebarLink("Errors", "#errors"),
+            SidebarLink("HTTP redirection", "#http-redirection"),
+            SidebarLink("Versioning", "#versioning"),
+            SidebarLink("TLS standards", "#tls")
+        )),
+        SidebarLink("Platform constraints", "#platform", Seq(
+            SidebarLink("Cross-origin resource sharing (CORS)", "#cors"),
+            SidebarLink("HTTPS certificates", "#certificates"),
+            SidebarLink("IP addresses", "#ipaddresses"),
+            SidebarLink("IP allow list", "#ip-allow-list"),
+            SidebarLink("Rate limiting", "#rate-limiting")
+        )),
+        SidebarLink("Data standards", "#standards", Seq(
+            SidebarLink("Common data types", "#common-data-types"),
+            SidebarLink("Fraud prevention data", "#fraud-prevention")
+        )),
+        SidebarLink("API statuses", "#statuses", Seq(
+            SidebarLink("Status meanings", "#status-meanings"),
+            SidebarLink("Breaking changes", "#breaking-changes")
+        ))
     ))),
     breadcrumbs = Some(pageAttributes.breadcrumbs),
     navLinks = pageAttributes.headerLinks
@@ -53,6 +67,10 @@
         <h3 id="oauth-2.0-browser-support" class="govuk-heading-m">Browser support for OAuth 2.0</h3>
         <p class="govuk-body">The OAuth 2.0 authorisation flow works in most modern browsers, including mobile and tablet browsers, as documented in Designing for different browsers and devices.</p>
         <p class="govuk-body">If your application uses the Microsoft Web Browser Control embedded browser, it defaults to IE7 compatibility mode, which we do not support. For guidance on adjusting this setting, refer to the Controlling Web Browser Control Compatibility page.</p>
+
+        <p class="govuk-body">We do not support software that automatically drives the web interfaces of the OAuth grant flow.</p>
+
+        <p class="govuk-body">We regularly make changes to the OAuth grant flow and any changes could break automated logins. We will not advise you of any OAuth changes in advance.</p>
 
         <h3 id="redirect-uris" class="govuk-heading-m">Redirect URIs</h3>
         <p class="govuk-body">We use redirect URIs to send you back to your application after successful (or unsuccessful) authorisation, prior to your application accessing user-restricted endpoints.</p>
@@ -345,7 +363,7 @@
         <p class="govuk-body">Our API Platform uses HTTP redirection if endpoints move permanently or temporarily.</p>
         <p class="govuk-body">Redirection responses have a <strong class="bold-small">Location</strong> header with the endpoint's new URI.</p>
 
-        <h3 id="versioning" class="govuk-heading-m">Using the Accept header for versioning</h3>
+        <h3 id="versioning" class="govuk-heading-m">Versioning</h3>
         <p class="govuk-body">You choose the version of the API you want to use by sending an <code class="code--slim">Accept</code> header with a media type of:</p>
 
         <pre class="code--block">application/vnd.hmrc.[version]+[content-type]</pre>
@@ -377,16 +395,40 @@
         <p class="govuk-body">The API Platform does not support
             <a href="https://fetch.spec.whatwg.org/#http-cors-protocol" class="govuk-link" rel="noreferrer noopener" target="_blank">cross-origin resource sharing (CORS) (opens in a new tab)</a>. It is therefore not possible to call our APIs from client-side code within a web browser, for example using Ajax.</p>
 
-        <h3 id="rate-limiting" class="govuk-heading-m">Rate limiting</h3>
-        <p class="govuk-body">We limit the number of requests each application can make. This protects our service against excessive use and Denial-of-Service attacks, and also encourages you to use our APIs efficiently.</p>
-        <p class="govuk-body">We set limits based on anticipated loads and peaks. Our standard limit is 3 requests per second per application.</p>
-        <p class="govuk-body">If you reach this limit you’ll get a response with an HTTP status of <code class="code--slim">429</code>
-            (Too Many Requests). If a 429 response is received we recommend that your code should stop making additional
-            API requests for a short period of time before retrying.
+        <h3 id="certificates" class="govuk-heading-m">HTTPS certificates</h3>
+        <p class="govuk-body">Use a global root CA keystore to avoid tightly coupling your application to HMRC's platform.</p>
+
+        <p class="govuk-body">The HMRC API Platform’s HTTPS certificates can change. This includes the leaf certificate, intermediary certificates and the root certificate.</p>
+
+        <div class="govuk-warning-text warning-icon-fix">
+          <span class="govuk-warning-text__icon warning-icon-ui-fix" aria-hidden="true">!</span>
+          <strong class="govuk-warning-text__text">
+            <span class="govuk-warning-text__assistive">Warning</span>
+            If you import any HMRC specific certificates into your keystore or load balancer, then your application may fail to connect when certificate changes occur.
+          </strong>
+        </div>
+
+        <h3 id="ipaddresses" class="govuk-heading-m">IP addresses</h3>
+        <p class="govuk-body">You might need to configure your network so your software can access our API Platform and token generation.
+            If your software is installed on end user devices, they might also need to configure their own network.</p>
+
+        <p class="govuk-body">We have fixed domain names, but cannot provide static IP addresses, so you need to configure your network access in your proxy, not your firewall.</p>
+
+        <p class="govuk-body">Configure your proxy to allow full access to the following domains, including HTTP <code class="code--slim">GET</code>,
+          <code class="code--slim">POST</code>, <code class="code--slim">PUT</code> and <code class="code--slim">DELETE</code>.
         </p>
-        <p class="govuk-body">Our rate limits are designed to encourage real-time interactions.  As such we advise software developers to
-            avoid batching requests if they wish to avoid being rate limited.</p>
-        <p class="govuk-body">If you continually hit this rate limit, <a class="govuk-link" href="/developer/support">contact us</a> to discuss your application design and whether it’s appropriate to raise your rate limit. </p>
+
+        <p class="govuk-body">For testing in sandbox:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><code class="code--slim">test-api.service.hmrc.gov.uk</code></li>
+          <li><code class="code--slim">test-www.tax.service.gov.uk</code></li>
+        </ul>
+
+        <p class="govuk-body">For production use:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><code class="code--slim">api.service.hmrc.gov.uk</code></li>
+          <li><code class="code--slim">www.tax.service.gov.uk</code></li>
+        </ul>
 
         <h3 id="ip-allow-list" class="govuk-heading-m">IP allow list</h3>
         <p class="govuk-body">The IP allow list is a security feature that lets you control which IP addresses are allowed to make API requests to HMRC.</p>
@@ -414,6 +456,17 @@
         <p class="govuk-body">When you set up a sandbox or production application, decide which IP addresses are allowed to make API requests to HMRC and add to the IP allow list.</p>
         <p class="govuk-body">It is important that you check the IP addresses you want to use are correct before making the IP allow list active.</p>
         <p class="govuk-body">While the allow list is active, only approved IP addresses associated with your application can make API requests to HMRC.</p>
+
+        <h3 id="rate-limiting" class="govuk-heading-m">Rate limiting</h3>
+        <p class="govuk-body">We limit the number of requests each application can make. This protects our service against excessive use and Denial-of-Service attacks, and also encourages you to use our APIs efficiently.</p>
+        <p class="govuk-body">We set limits based on anticipated loads and peaks. Our standard limit is 3 requests per second per application.</p>
+        <p class="govuk-body">If you reach this limit you’ll get a response with an HTTP status of <code class="code--slim">429</code>
+            (Too Many Requests). If a 429 response is received we recommend that your code should stop making additional
+            API requests for a short period of time before retrying.
+        </p>
+        <p class="govuk-body">Our rate limits are designed to encourage real-time interactions.  As such we advise software developers to
+            avoid batching requests if they wish to avoid being rate limited.</p>
+        <p class="govuk-body">If you continually hit this rate limit, <a class="govuk-link" href="/developer/support">contact us</a> to discuss your application design and whether it’s appropriate to raise your rate limit. </p>
     </section>
 
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible" aria-hidden="true">
@@ -474,4 +527,54 @@
 
         <p class="govuk-body">Soon, you will need to send user audit data in fraud prevention headers for all our APIs. We recommend designing this into your applications now.</p>
     </section>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible" aria-hidden="true">
+
+    <section id="statuses">
+        <h2 class="govuk-heading-l">API statuses</h2>
+
+        <p class="govuk-body">Our APIs are publicly documented and available for you to use. In some cases, you may need to request access before you can use an API. Access approval depends on the API type, and we may ask for additional information to support your request.</p>
+
+        <p class="govuk-body">We release different versions of APIs as they’re developed and updated.</p>
+
+        <p class="govuk-body">We give each API version a status to explain who can use it, and what you can expect from it.</p>
+
+        <h3 id="status-meanings" class="govuk-heading-m">Status meanings</h3>
+        <h4 id="alpha" class="govuk-heading-s">Alpha</h4>
+
+        <p class="govuk-body">This version is being developed. You cannot subscribe to it yet, but you can read documentation and provide feedback before it’s released.</p>
+
+        <h4 id="beta" class="govuk-heading-s">Beta</h4>
+
+        <p class="govuk-body">This version is available for use. Some versions stay in beta for a long time.</p>
+
+        <p class="govuk-body">Changes might be made that are either:</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>backwards-compatible, meaning they will not break your integration with the API</li>
+            <li>breaking changes that will break your integration with the API</li>
+        </ul>
+        <p class="govuk-body">If breaking changes are made, you’ll need to update your application to integrate with the API again.</p>
+
+        <p class="govuk-body">Subscribe to emails about the API to get information about changes.</p>
+
+        <h4 id="stable" class="govuk-heading-s">Stable</h4>
+
+        <p class="govuk-body">This version is available for use. It may be updated, but any changes should not break your integration with the API.</p>
+
+        <h4 id="deprecated" class="govuk-heading-s">Deprecated</h4>
+
+        <p class="govuk-body">This version has been replaced and will be removed. You should use the latest version of the API instead.</p>
+
+        <h3 id="breaking-changes" class="govuk-heading-m">Breaking changes</h3>
+        <p class="govuk-body">When an API is deprecated:</p>
+        <ul class="govuk-list govuk-list--bullet">
+            <li>you will receive 6 months' notice before breaking changes are made in production</li>
+            <li>where possible, breaking changes will be published to the sandbox environment before production</li>
+            <li>you will have time to test any changes in the sandbox environment before changes are made in production</li>
+            <li>if you have an automated test pack, we recommend you run your tests weekly against sandbox</li>
+            <li>see the reference guide for actions you need to take to make sure your application integrates with HMRC</li>
+        </ul>
+    </section>
+
 }
