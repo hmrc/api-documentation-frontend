@@ -24,7 +24,7 @@
             <a class="app-subnav__link govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#" aria-current="page">@title</a>
             <ul class="app-subnav__section app-subnav__section--nested">
                 @for(link <- links){
-                    <li class="app-subnav__section-item app-subnav__section-item--anchor">
+                    <li class="app-subnav__section-item@if(link.subLinks.isEmpty){ app-subnav__section-item--anchor}">
                         <a class="app-subnav__link govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="@link.href">@link.label</a>
                         @if(link.subLinks.nonEmpty) {
                             <ul class="app-subnav__section app-subnav__section--nested">

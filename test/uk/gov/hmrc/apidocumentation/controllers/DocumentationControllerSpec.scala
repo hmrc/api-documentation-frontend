@@ -141,6 +141,10 @@ class DocumentationControllerSpec
           "<h2 class=\"govuk-heading-l\">Behaviour and standards</h2>",
           "<h2 class=\"govuk-heading-l\">Platform constraints</h2>",
           "<h2 class=\"govuk-heading-l\">Data standards</h2>",
+          "<h2 class=\"govuk-heading-l\">API statuses</h2>",
+          "href=\"#certificates\">HTTPS certificates</a>",
+          "href=\"#ipaddresses\">IP addresses</a>",
+          "href=\"#statuses\">API statuses</a>",
           "href=\"#redirect-uris\">Redirect URIs</a>",
           "href=\"#versioning\">Versioning</a>"
         )
@@ -152,11 +156,15 @@ class DocumentationControllerSpec
         pageTitle("Guides and tutorials"),
         sideNavLinkRendered = false,
         bodyContains = Seq(
-          "Guidance you need to build and support software using our APIs, from getting started to production use.",
+          "Find guides, tutorials and detailed reference documentation to help you understand and use our APIs.",
           "Reference guide",
           "Use this guide to find technical reference information for our REST APIs.",
           "Tutorials",
-          "Step-by-step guides to help you integrate and test your software.",
+          "Tutorials to help you integrate with our REST APIs.",
+          "Send fraud prevention data",
+          "Learn about the audit data you must send when using Making Tax Digital APIs.",
+          "Application naming guidelines",
+          "Learn about the naming standards for production applications.",
           "Our API technologies",
           "Learn about HMRC's API architecture, authorisation and supported standards.",
           "Terms of use",
