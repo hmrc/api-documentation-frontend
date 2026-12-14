@@ -22,14 +22,14 @@ import uk.gov.hmrc.apidocumentation.{Env, WebPage}
 
 object HomePage extends WebPage with HasApplicationName {
 
-  val pageHeading = "Create tax software and apps using HMRC APIs"
+  val pageHeading = "Get started with HMRC APIs"
 
   private val aHeading    = By.id("RESTful-APIs-Title")
-  private val apiDocsLink = By.linkText("API documentation")
+  private val apiDocsLink = By.cssSelector("a.app-card[href='/api-documentation/docs/api']")
 
   override val url = s"http://localhost:${Env.port}/api-documentation"
 
-  override def isCurrentPage(): Boolean = getText(aHeading) == "Create tax software and apps using HMRC APIs"
+  override def isCurrentPage(): Boolean = getText(aHeading) == pageHeading
 
   def selectApidoc(): Unit = {
     click(apiDocsLink)

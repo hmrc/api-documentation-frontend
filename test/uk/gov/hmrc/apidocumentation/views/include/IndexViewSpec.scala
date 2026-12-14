@@ -19,11 +19,13 @@ package uk.gov.hmrc.apidocumentation.views.include
 import java.util.Locale
 
 import junit.framework.TestCase
+import org.jsoup.Jsoup
 
 import play.api.i18n.{DefaultMessagesApi, Lang}
 import play.api.mvc.Request
 
 import uk.gov.hmrc.apidocumentation.config.ApplicationConfig
+import uk.gov.hmrc.apidocumentation.controllers.routes
 import uk.gov.hmrc.apidocumentation.models.NavLink
 import uk.gov.hmrc.apidocumentation.views.CommonViewSpec
 import uk.gov.hmrc.apidocumentation.views.html.IndexView
@@ -49,15 +51,30 @@ class IndexViewSpec extends CommonViewSpec {
     "render with sign in components if not signed in" in new TestCase {
       val renderedHtml = new IndexView(main)(navLinks, false)
       renderedHtml.body should include("Get an account")
-      renderedHtml.body should include("Sign up to use our APIs and get email updates.")
       renderedHtml.body should include("sign in</a>")
     }
 
     "render without sign in components if signed in" in new TestCase {
       val renderedHtml = new IndexView(main)(navLinks, true)
       renderedHtml.body shouldNot include("Get an account")
-      renderedHtml.body shouldNot include("Sign up to use our APIs and get email updates.")
       renderedHtml.body shouldNot include("sign in</a>")
+    }
+
+    "render the home page heading" in new TestCase {
+      val document = Jsoup.parse(new IndexView(main)(navLinks, false).body)
+
+      document.select("h1").text() shouldBe "Get started with HMRC APIs"
+    }
+
+    "render the card headings and links" in new TestCase {
+      val document = Jsoup.parse(new IndexView(main)(navLinks, false).body)
+
+      document.select("a.app-card").get(0).attr("href") shouldBe routes.DocumentationController.usingTheHubPage().url
+      document.select("a.app-card h2").get(0).text() shouldBe "Getting started"
+      document.select("a.app-card").get(1).attr("href") shouldBe routes.FilteredDocumentationIndexController.apiListIndexPage(List.empty, List.empty).url
+      document.select("a.app-card h2").get(1).text() shouldBe "API documentation"
+      document.select("a.app-card").get(2).attr("href") shouldBe routes.DocumentationController.guidesAndTutorialsPage().url
+      document.select("a.app-card h2").get(2).text() shouldBe "Guides and tutorials"
     }
   }
 }
