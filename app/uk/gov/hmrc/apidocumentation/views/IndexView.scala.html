@@ -40,19 +40,16 @@
               </ul>
           </div>
         </div>
-        <hr class="govuk-section-break govuk-section-break--s app-hr govuk-!-margin-top-1">
     </div>
-    <div class="govuk-width-container hero-padding-top">
+    <hr class="govuk-section-break govuk-section-break--s app-hr govuk-!-margin-top-1">
+    <div class="govuk-width-container">
         <div class="govuk-grid-row">
-            <div class="govuk-grid-column-three-quarters govuk-!-margin-bottom-2">
-                <h1 id="RESTful-APIs-Title" class="govuk-heading-xl hero-title govuk-!-margin-top-3">Create tax software and apps using HMRC APIs</h1>
-                <p class="govuk-body govuk-!-font-size-24 app-inverse">
-                  <a class="govuk-link govuk-link--inverse" href="@controllers.routes.FilteredDocumentationIndexController.apiListIndexPage(List.empty,List.empty).url">Explore our APIs, review documentation and check endpoints</a>.
+            <div class="govuk-grid-column-full govuk-!-margin-bottom-2">
+                <h1 id="RESTful-APIs-Title" class="govuk-heading-xl hero-title govuk-!-margin-bottom-3">Get started with HMRC APIs</h1>
+                <p class="govuk-body govuk-!-font-size-24 app-inverse@if(loggedIn){ govuk-!-margin-bottom-5}">
+                  Find the tools and resources you need to develop tax software with HMRC.
                 </p>
                 @if(!loggedIn) {
-                  <p class="govuk-body govuk-!-font-size-24 app-inverse">
-                    Sign up to use our APIs and get email updates.
-                  </p>
                   <div class="govuk-button-group">
                     <a href="/developer/registration" role="button" draggable="false" class="govuk-button hero-button govuk-!-font-size-24 govuk-!-font-weight-bold" data-module="govuk-button">
                       Get an account
@@ -67,34 +64,28 @@
     </div>
 </div>
 
-<div class="govuk-width-container govuk-!-margin-top-6">
-    <div class="govuk-grid-row">
+<div class="govuk-width-container">
+    <div class="govuk-grid-row govuk-!-margin-top-5">
         <div class="govuk-grid-column-one-third">
-            <h2 class="govuk-heading-m">Get started</h2>
-            <ul class="govuk-list">
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.DocumentationController.usingTheHubPage()">Using the Developer Hub</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="/guides/fraud-prevention">Send fraud prevention data</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.AuthorisationController.authorisationPage()">Authorisation</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.DocumentationController.tutorialsPage()">Tutorials</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.DocumentationController.termsOfUsePage()">Terms of use</a></li>
-            </ul>
+            <a href="@controllers.routes.DocumentationController.usingTheHubPage().url" class="app-card">
+                <h2 class="govuk-heading-s app-card__heading">Getting started</h2>
+                <p class="govuk-body">Set up your account and understand the basics</p>
+                <p class="govuk-body govuk-!-font-weight-bold">Learn more</p>
+            </a>
         </div>
         <div class="govuk-grid-column-one-third">
-            <h2 class="govuk-heading-m">Explore APIs</h2>
-            <ul class="govuk-list">
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.FilteredDocumentationIndexController.apiListIndexPage(List.empty,List.empty).url">API documentation</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="https://www.gov.uk/topic/dealing-with-hmrc/software-development">XML APIs</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.DocumentationController.referenceGuidePage()">Reference guide</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.DocumentationController.developmentPracticesPage()">Development practices and AI guidance</a></li>
-            </ul>
+            <a href="@controllers.routes.FilteredDocumentationIndexController.apiListIndexPage(List.empty,List.empty).url" class="app-card">
+                <h2 class="govuk-heading-s app-card__heading">API documentation</h2>
+                <p class="govuk-body">Browse our APIs and view technical specifications.</p>
+                <p class="govuk-body govuk-!-font-weight-bold">Learn more</p>
+            </a>
         </div>
         <div class="govuk-grid-column-one-third">
-            <h2 class="govuk-heading-m">Integrate</h2>
-            <ul class="govuk-list">
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@applicationConfig.developerFrontendUrl/developer/applications">Manage applications</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.TestingPagesController.testingPage()">Testing in the sandbox</a></li>
-                <li><a class="govuk-link govuk-link--no-visited-state" href="@applicationConfig.developerFrontendUrl/api-test-user">Create a test user</a></li>
-            </ul>
+            <a href="@controllers.routes.DocumentationController.guidesAndTutorialsPage().url" class="app-card">
+                <h2 class="govuk-heading-s app-card__heading">Guides and tutorials</h2>
+                <p class="govuk-body">Follow step-by-step guides and tutorials.</p>
+                <p class="govuk-body govuk-!-font-weight-bold">Learn more</p>
+            </a>
         </div>
     </div>
 </div>
