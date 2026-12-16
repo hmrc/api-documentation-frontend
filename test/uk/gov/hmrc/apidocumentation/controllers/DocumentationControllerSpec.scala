@@ -242,15 +242,17 @@ class DocumentationControllerSpec
     }
 
     "display the getting started page" in new Setup {
-      verifyPageRendered(pageTitle("Getting started"))(
-        underTest.usingTheHubPage()(request)
-      )
+      verifyPageRendered(
+        pageTitle("Getting started")
+      )(underTest.usingTheHubPage()(request))
     }
 
     "display the naming guidelines page" in new Setup {
-      verifyPageRendered(pageTitle("Application naming guidelines"))(
-        underTest.nameGuidelinesPage()(request)
-      )
+      verifyPageRendered(
+        pageTitle("Application naming guidelines"),
+        breadcrumbs = List(homeBreadcrumb, Crumb("Guides and tutorials", controllers.routes.DocumentationController.guidesAndTutorialsPage().url)),
+        sideNavLinkRendered = false
+      )(underTest.nameGuidelinesPage()(request))
     }
 
     "display the Making Tax Digital guides page" in new Setup {
