@@ -1,0 +1,288 @@
+@*
+ * Copyright 2023 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.apidocumentation.config._
+@import uk.gov.hmrc.apidocumentation.controllers
+@import uk.gov.hmrc.apidocumentation.models._
+@import uk.gov.hmrc.apidocumentation.views.html.partials
+@import uk.gov.hmrc.apidocumentation.views.html.templates._
+
+@this(govUkWrapper: GovUkWrapper)
+
+@(pageAttributes: PageAttributes)(implicit applicationConfig: ApplicationConfig, request: Request[AnyContent], messagesProvider: MessagesProvider)
+
+@govUkWrapper(
+    pageTitle = Some(pageAttributes.title),
+    leftNav = Some(partials.sectionNavigation("Building software for Making Tax Digital for Income Tax", Seq(
+        SidebarLink("About this guide", "#intro"),
+        SidebarLink("The APIs and documentation you will need to use", "#apis", Seq(
+            SidebarLink("What you need to build an in-year product", "#in-year"),
+            SidebarLink("What you need to build an end-of-year product", "#end-year"),
+            SidebarLink("What you need to build a full end-to-end product", "#full"),
+            SidebarLink("What you need to build a product that supports additional information", "#additional")
+        )),
+        SidebarLink("The steps you will need to take", "#steps")
+    ))),
+    breadcrumbs = Some(pageAttributes.breadcrumbs),
+    navLinks = pageAttributes.headerLinks
+){
+    <h1 class="govuk-heading-xl">Building software for Making Tax Digital for Income Tax</h1>
+    <h2 class="govuk-heading-l" id="intro">About this guide</h2>
+    <p class="govuk-body">This guide provides a high-level overview of the requirements for building Making Tax Digital for Income Tax-compatible software.</p>
+    <p class="govuk-body">It is intended to help software providers understand what they need to build for their customers and the steps they need to take to progress to the production environment.</p>
+    <p class="govuk-body">It covers:</p>
+    <ul class="govuk-list govuk-list--bullet">
+        <li>The APIs and other documentation you need to use to build software for customers to meet their Income Tax obligations</li>
+        <li>The steps you need to take to progress through testing and get access to the production environment</li>
+    </ul>
+    <p class="govuk-body">The <a href="https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/" rel="noreferrer noopener" target="_blank" class="govuk-link govuk-link--no-visited-state">Making Tax Digital for Income Tax end-to-end service guide (opens in a new tab)</a> provides more detailed technical guidance. It explains how to connect software to the MTD APIs and how those APIs support the different stages of the customer journey.</p>
+    <h2 id="apis" class="govuk-heading-l">The APIs and documentation you will need to use</h2>
+    <p class="govuk-body">There are 3 types of Making Tax Digital for Income Tax product you can build:</p>
+    <ul class="govuk-list govuk-list--bullet">
+        <li><span class="govuk-!-font-weight-bold">In-year product:</span> enables customers to manage their income sources, maintain digital records and submit quarterly updates to HMRC</li>
+        <li><span class="govuk-!-font-weight-bold">End-of-year product:</span> enables customers to prepare and submit their end-of-year Income Tax information</li>
+        <li><span class="govuk-!-font-weight-bold">End-to-end product:</span> provides the functionality of both an in-year product and an end-of-year product, enabling customers to complete the full Making Tax Digital for Income Tax journey</li>
+    </ul>
+    <p class="govuk-body">Each product type has minimum functionality standards. These standards cover the functionality customers need to report self-employment and property income.</p>
+    <p class="govuk-body">You can add functionality to enable customers to provide additional information about other income sources to HMRC. If your product does not support the submission of a customer's applicable additional information, you must direct them to another product or channel where they can submit it.</p>
+    <p class="govuk-body">The APIs you need to use depend on the type of product you build.</p>
+    <h3 class="govuk-heading-m" id="in-year">What you need to build an in-year product</h3>
+    <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+            <h3 class="govuk-summary-card__title">Submit quarterly updates for Income Tax Self Assessment</h3>
+        </div>
+        <div class="govuk-summary-card__content">
+            <dl class="govuk-summary-list">
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">APIs you need</dt>
+                    <dd class="govuk-summary-list__value">
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("business-details-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Business Details (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("obligations-api", "3.0").url" class="govuk-link govuk-link--no-visited-state">Obligations (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("property-business-api", "6.0").url" class="govuk-link govuk-link--no-visited-state">Property Business (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("self-employment-business-api", "5.0").url" class="govuk-link govuk-link--no-visited-state">Self Employment Business (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individual-calculations-api", "9.0").url" class="govuk-link govuk-link--no-visited-state">Individual Calculations (MTD)</a><br>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">APIs for testing</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("api-platform-test-user", "1.0").url" class="govuk-link govuk-link--no-visited-state">Create Test User</a></li>
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("mtd-sa-test-support-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Self Assessment Test Support (MTD)</a></li>
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("txm-fph-validator-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Test Fraud Prevention Headers</a></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Supporting documentation</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/" class="govuk-link govuk-link--no-visited-state"> Making Tax Digital for Income Tax end-to-end service guide </a></li>
+                            <li><a href="https://developer.service.hmrc.gov.uk/roadmaps/mtd-itsa-vendors-roadmap/" class="govuk-link govuk-link--no-visited-state"> Making Tax Digital for Income Tax roadmap </a></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Related APIs</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("agent-authorisation-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Agent Authorisation</a></li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+    <h3 class="govuk-heading-m" id="end-year">What you need to build an end-of-year product</h3>
+    <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+            <h3 class="govuk-summary-card__title">Submit the end-of-year return for Income Tax Self Assessment</h3>
+        </div>
+        <div class="govuk-summary-card__content">
+            <dl class="govuk-summary-list">
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">APIs you need</dt>
+                    <dd class="govuk-summary-list__value">
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("business-details-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Business Details (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("self-assessment-bsas-api", "7.0").url" class="govuk-link govuk-link--no-visited-state">Business Source Adjustable Summary (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individual-calculations-api", "9.0").url" class="govuk-link govuk-link--no-visited-state">Individual Calculations (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individual-losses-api", "7.0").url" class="govuk-link govuk-link--no-visited-state">Individual Losses (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individuals-tax-liability-adjustments-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Individuals Tax Liability Adjustments (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("obligations-api", "3.0").url" class="govuk-link govuk-link--no-visited-state">Obligations (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("property-business-api", "6.0").url" class="govuk-link govuk-link--no-visited-state">Property Business (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("self-employment-business-api", "5.0").url" class="govuk-link govuk-link--no-visited-state">Self Employment Business (MTD)</a><br>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">APIs for testing</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("api-platform-test-user", "1.0").url" class="govuk-link govuk-link--no-visited-state">Create Test User</a></li>
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("mtd-sa-test-support-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Self Assessment Test Support (MTD)</a></li>
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("txm-fph-validator-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Test Fraud Prevention Headers</a></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Supporting documentation</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/" class="govuk-link govuk-link--no-visited-state">Making Tax Digital for Income Tax end-to-end service guide</a></li>
+                            <li><a href="https://developer.service.hmrc.gov.uk/roadmaps/mtd-itsa-vendors-roadmap/" class="govuk-link govuk-link--no-visited-state"> Making Tax Digital for Income Tax roadmap </a></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Related APIs</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("agent-authorisation-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Agent Authorisation</a></li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+    <h3 class="govuk-heading-m" id="full">What you need to build a full end-to-end product</h3>
+    <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+            <h3 class="govuk-summary-card__title">Submit quarterly updates and the end-of-year return for Income Tax Self Assessment</h3>
+        </div>
+        <div class="govuk-summary-card__content">
+            <dl class="govuk-summary-list">
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">APIs you need</dt>
+                    <dd class="govuk-summary-list__value">
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("business-details-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Business Details (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("self-assessment-bsas-api", "7.0").url" class="govuk-link govuk-link--no-visited-state">Business Source Adjustable Summary (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individual-calculations-api", "9.0").url" class="govuk-link govuk-link--no-visited-state">Individual Calculations (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individual-losses-api", "7.0").url" class="govuk-link govuk-link--no-visited-state">Individual Losses (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("individuals-tax-liability-adjustments-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Individuals Tax Liability Adjustments (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("obligations-api", "3.0").url" class="govuk-link govuk-link--no-visited-state">Obligations (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("property-business-api", "6.0").url" class="govuk-link govuk-link--no-visited-state">Property Business (MTD)</a><br>
+                        <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("self-employment-business-api", "5.0").url" class="govuk-link govuk-link--no-visited-state">Self Employment Business (MTD)</a><br>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">APIs for testing</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("api-platform-test-user", "1.0").url" class="govuk-link govuk-link--no-visited-state">Create Test User</a></li>
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("mtd-sa-test-support-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Self Assessment Test Support (MTD)</a></li>
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("txm-fph-validator-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Test Fraud Prevention Headers</a></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Supporting documentation</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/" class="govuk-link govuk-link--no-visited-state">Making Tax Digital for Income Tax end-to-end service guide</a></li>
+                            <li><a href="https://developer.service.hmrc.gov.uk/roadmaps/mtd-itsa-vendors-roadmap/" class="govuk-link govuk-link--no-visited-state"> Making Tax Digital for Income Tax roadmap </a></li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Related APIs</dt>
+                    <dd class="govuk-summary-list__value">
+                        <ul class="govuk-list">
+                            <li><a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("agent-authorisation-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Agent Authorisation</a></li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+    <h3 class="govuk-heading-m" id="additional">What you need to build a product that supports additional information</h3>
+    <p class="govuk-body">Customers may have income sources other than self-employment and property that require them to provide additional information to HMRC.</p>
+    <p class="govuk-body">To enable customers to provide this information, a product will need to use APIs beyond those required to meet the minimum functionality standards.</p>
+    <p class="govuk-body govuk-!-margin-bottom-8">You can find details of the APIs a product will need to use to enable customers to provide additional information in the <a href="https://developer.service.hmrc.gov.uk/guides/income-tax-mtd-end-to-end-service-guide/" class="govuk-link">Making Tax Digital for Income Tax end-to-end service guide</a>.</p>
+    <section id="steps">
+        <h2 class="govuk-heading-l">The steps you will need to take</h2>
+        <ol class="govuk-list govuk-list--number">
+            <li>
+                <h3 class="govuk-heading-m">Create a Developer Hub account</h3>
+                <p class="govuk-body">You need to <a href="/developer/registration" class="govuk-link">create a Developer Hub account</a> to test our REST APIs. You can also choose to receive email updates about the APIs you're interested in.</p>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Create a sandbox application</h3>
+                <p class="govuk-body"><a href="/developer/applications/add/sandbox" target="_blank" class="govuk-link">Create a sandbox application (opens in a new tab)</a> to use our REST APIs. This generates a client ID and client secret. You’ll need these to create a bearer token and authenticate your API calls.</p>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Add APIs to your sandbox application</h3>
+                <p class="govuk-body">Add the APIs you need for the type of product you want to build. You must also add the <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("txm-fph-validator-api", "1.0").url" class="govuk-link govuk-link--no-visited-state">Fraud Prevention Headers API</a>.</p>
+                <p class="govuk-body">Before you can test the APIs, you must <a class="govuk-link govuk-link--no-visited-state" href="https://developer.service.hmrc.gov.uk/api-test-user">create test user data</a>.</p>
+                <p class="govuk-body">If you’re building a product that agents can use, you must also add the <a href="@controllers.routes.ApiDocumentationController.renderApiDocumentation("agent-authorisation-api", "2.0").url" class="govuk-link govuk-link--no-visited-state">Agent Authorisation API</a>.</p>
+                <p class="govuk-body">Read the service guide to understand how the APIs you're using fit into the customer journey.</p>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Set up authentication for your sandbox application</h3>
+                <p class="govuk-body">You authenticate API calls using access tokens generated with OAuth 2.0.</p>
+                <p class="govuk-body">Endpoints have 2 access levels:</p>
+                <ul class="govuk-list govuk-list--bullet">
+                    <li>Application-restricted – does not require end-user authorisation because the endpoint does not access sensitive personal data.</li>
+                    <li>User-restricted – requires end-user authorisation because the endpoint accesses sensitive personal data.</li>
+                </ul>
+                <p class="govuk-body">How you set up authentication depends on the access levels of the endpoints you’re using.</p>
+                <h4 class="govuk-heading-s govuk-!-margin-bottom-0">Useful links</h4>
+                <p class="govuk-body govuk-!-margin-top-0">The following links open in a new tab</p>
+                <a href="@controllers.routes.DocumentationController.technologiesPage().url" target="_blank" class="govuk-link">Find out about Oauth 2.0</a><br> <a href="@controllers.routes.DocumentationController.tutorialsPage().url" target="_blank" class="govuk-link">Authentication tutorials</a><br>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Call APIs with your sandbox application</h3>
+                <p class="govuk-body">You must call all the endpoints for the APIs you need to use in the product you’re building. You cannot progress to the production environment until you have done this.</p>
+                <p class="govuk-body">Make sure you understand the successful responses and errors that each endpoint can return.</p>
+                <h4 class="govuk-heading-s govuk-!-margin-bottom-0">Useful links</h4>
+                <p class="govuk-body govuk-!-margin-top-0">The following links open in a new tab</p>
+                <a href="@controllers.routes.DocumentationController.referenceGuidePage().url#errors" target="_blank" class="govuk-link">Error messaging</a><br> <a href="@controllers.routes.DocumentationController.referenceGuidePage().url#rate-limiting" target="_blank" class="govuk-link">Rate limiting</a><br> <a href="@controllers.routes.DocumentationController.referenceGuidePage().url#ip-allow-list" target="_blank" class="govuk-link">IP allow list</a><br> <a href="@controllers.routes.DocumentationController.referenceGuidePage().url#http-redirection" target="_blank" class="govuk-link">HTTP redirection</a><br>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Request a production application</h3>
+                <p class="govuk-body">Once you understand how to handle the responses and errors, you can <a href="/developer/applications" class="govuk-link">request access to the production environment</a> to use real data.</p>
+                <p class="govuk-body">As part of your request, you must:</p>
+                <ul class="govuk-list govuk-list--bullet">
+                    <li>provide a suitable name for your production application</li>
+                    <li>provide evidence that you have successfully called the APIs you're using</li>
+                    <li>answer questions to show that you have read, understood and followed our terms of use</li>
+                </ul>
+                <p class="govuk-body">We’ll review your request and either approve or reject it. If we reject your request, we’ll provide feedback so you can make any necessary changes.</p>
+                <h4 class="govuk-heading-s govuk-!-margin-bottom-0">Useful links</h4>
+                <p class="govuk-body govuk-!-margin-top-0">The following links open in a new tab</p>
+                <a href="@controllers.routes.DocumentationController.nameGuidelinesPage().url" target="_blank" class="govuk-link">Application naming guidelines</a><br> <a href="@controllers.routes.DocumentationController.termsOfUsePage().url" target="_blank" class="govuk-link">Our terms of use</a><br>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Make changes to your software for production</h3>
+                <p class="govuk-body">If we approve your request, we’ll give you new credentials to use in your software.</p>
+                <p class="govuk-body">Some APIs behave differently in the production environment than they do in the sandbox. Check the documentation for the APIs you’re using to see if you need to make any changes to your software.</p>
+                <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            </li>
+            <li>
+                <h3 class="govuk-heading-m">Get your product recognised and published on GOV.UK</h3>
+                <p class="govuk-body">If you offer your software commercially, you can request to have your product recognised by HMRC and published on GOV.UK.</p>
+                <p class="govuk-body">This means customers looking for software can find your product if it meets their requirements.</p>
+                <p class="govuk-body">To request recognition, contact our support team and answer some questions about the features your product offers.</p>
+                <p class="govuk-body">We’ll review your request. If your product does not meet the requirements, SDST will explain what changes you need to make.</p>
+                <p class="govuk-body">If your request is approved, HMRC will recognise your product and list it on GOV.UK.</p>
+            </li>
+        </ol>
+    </section>
+}

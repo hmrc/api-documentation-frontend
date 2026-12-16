@@ -31,6 +31,7 @@ case object StaticNavLinks {
     val isGuidesAndTutorials = Set(
       "/api-documentation/docs/guides-and-tutorials",
       "/api-documentation/docs/reference-guide",
+      "/api-documentation/docs/mtd-itsa-guide",
       "/api-documentation/docs/tutorials",
       "/api-documentation/docs/technologies",
       "/api-documentation/docs/terms-of-use"
