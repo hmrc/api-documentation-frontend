@@ -201,7 +201,7 @@ class DocumentationController @Inject() (
       Future.successful(
         Ok(
           namingGuidelinesView(
-            pageAttributes("Application naming guidelines", navLinks, baseCrumbs)
+            pageAttributes("Application naming guidelines", navLinks, Some(Breadcrumbs(guidesAndTutorialsCrumb, homeCrumb)))
           )
         )
       )

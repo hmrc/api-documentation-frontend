@@ -17,27 +17,48 @@
 @import uk.gov.hmrc.apidocumentation.config._
 @import uk.gov.hmrc.apidocumentation.controllers
 @import uk.gov.hmrc.apidocumentation.models._
-@import uk.gov.hmrc.apidocumentation.views.html.include._
+@import uk.gov.hmrc.apidocumentation.views.html.partials
+@import uk.gov.hmrc.apidocumentation.views.html.templates._
 
-@this(apiMain: apiMain)
+@this(govUkWrapper: GovUkWrapper)
 
 @(pageAttributes: PageAttributes)(implicit applicationConfig: ApplicationConfig, request: Request[AnyContent], messagesProvider: MessagesProvider)
 
-@apiMain(pageAttributes) {
+@govUkWrapper(
+    pageTitle = Some(pageAttributes.title),
+    leftNav = Some(partials.sectionNavigation("Application naming guidelines", Seq(
+        SidebarLink("Using your organisation’s name", "#organisation"),
+        SidebarLink("Using HMRC in the name", "#hmrc"),
+        SidebarLink("Existing names", "#existing"),
+        SidebarLink("Trademarked and registered names", "#trademark"),
+        SidebarLink("Offensive names", "#offensive"),
+        SidebarLink("Misleading names", "#misleading")
+    ))),
+    breadcrumbs = Some(pageAttributes.breadcrumbs),
+    navLinks = pageAttributes.headerLinks
+){
 
     <h1 class="govuk-heading-l">Application naming guidelines</h1>
+
+    <p class="govuk-body-l">Learn about the naming standards for production applications.</p>
 
     <p class="govuk-body">We will check the name of your application when you request production credentials.</p>
     <p class="govuk-body">While you are testing your sandbox application, you can name it whatever you like.</p>
 
-    <h2 class="govuk-heading-m">Using your organisation’s name</h2>
+
+    <h2 class="govuk-heading-m" id="organisation">Using your organisation’s name</h2>
+
     <p class="govuk-body">The name of your production application should be the same name as your organisation. This is because if you have customers, we show the application name when they <a class="govuk-link govuk-link--no-visited-state" href="@controllers.routes.AuthorisationController.authorisationPage().url">give permission</a>.</p>
     <p class="govuk-body">Using a name your users recognise is better than a string of letters or numbers.</p>
 
-    <h2 class="govuk-heading-m">Using HMRC in the name</h2>
+
+    <h2 class="govuk-heading-m" id="hmrc">Using HMRC in the name</h2>
+
     <p class="govuk-body">Using HMRC, or making any reference to HMRC as part of the name is not allowed and we may reject your request for production credentials.</p>
 
-    <h2 class="govuk-heading-m">Existing names</h2>
+
+    <h2 class="govuk-heading-m" id="existing">Existing names</h2>
+
     <p class="govuk-body">The name of your production application can’t be the same or similar to the name of an application which has already requested production credentials on the Developer Hub.</p>
     <p class="govuk-body">‘The same’ means a name that’s either identical, or where the only difference is punctuation or a special character. For example, Fast Track Tax App is treated the same as F&#64;st Track Tax App.</p>
     <p class="govuk-body">‘Similar’ means a name that’s close enough to another to confuse users. For example, Fast Track Tax App is too similar to Fast Trax Tax App.</p>
@@ -45,14 +66,20 @@
     <h3 class="govuk-heading-s">Exceptions</h3>
     <p class="govuk-body">This doesn’t apply if the admins of the existing application give you permission to use the name.</p>
 
-    <h2 class="govuk-heading-m">Trademarked and registered names</h2>
+
+    <h2 class="govuk-heading-m" id="trademark">Trademarked and registered names</h2>
+
     <p class="govuk-body">Your application’s name must not be the same or similar to a trademarked name that's registered by another business outside the HMRC Developer Hub.</p>
     <p class="govuk-body">For example, you can’t register the Barclays tax application, without permission from Barclays bank.</p>
 
-    <h2 class="govuk-heading-m">Offensive names</h2>
+
+    <h2 class="govuk-heading-m" id="offensive">Offensive names</h2>
+
     <p class="govuk-body">Your name can’t contain offensive words or phrases.</p>
 
-    <h2 class="govuk-heading-m">Misleading names</h2>
+
+    <h2 class="govuk-heading-m" id="misleading">Misleading names</h2>
+
     <p class="govuk-body">Your application’s name can’t mislead users into believing your application has special status or power. Such names might associate your application with government, local authorities or institutions. For example, the Royal Tax App could be misleading.</p>
 
 }
