@@ -42,6 +42,7 @@ class DocumentationController @Inject() (
     developmentPracticesView: DevelopmentPracticesView,
     namingGuidelinesView: NamingGuidelinesView,
     referenceView: ReferenceView,
+    mtdItsaGuideView: MtdItsaGuideView,
     termsOfUseView: TermsOfUseView,
     termsOfUseWhatYouCanExpectView: TermsOfUseWhatYouCanExpectView,
     termsOfUseNotMeetingView: TermsOfUseNotMeetingView,
@@ -171,6 +172,17 @@ class DocumentationController @Inject() (
         Ok(
           referenceView(
             pageAttributes("Reference guide", navLinks, Some(Breadcrumbs(guidesAndTutorialsCrumb, homeCrumb)))
+          )
+        )
+      )
+  }
+
+  def mtdItsaGuidePage(): Action[AnyContent] = headerNavigation {
+    implicit request => navLinks =>
+      Future.successful(
+        Ok(
+          mtdItsaGuideView(
+            pageAttributes("Building software for Making Tax Digital for Income Tax", navLinks, Some(Breadcrumbs(guidesAndTutorialsCrumb, homeCrumb)))
           )
         )
       )

@@ -64,5 +64,15 @@ class NavLinkSpec extends HmrcSpec {
           ServiceNavigationItem(Text("Support"), "/devhub-support")
         )
     }
+    "return static navlinks for devhub for the Making Tax Digital for Income Tax guide page" in {
+      StaticNavLinks("/api-documentation/docs/mtd-itsa-guide") shouldBe
+        Seq(
+          ServiceNavigationItem(Text("Getting started"), "/api-documentation/docs/using-the-hub"),
+          ServiceNavigationItem(Text("API documentation"), "/api-documentation/docs/api"),
+          ServiceNavigationItem(Text("Guides and tutorials"), "/api-documentation/docs/guides-and-tutorials", active = true),
+          ServiceNavigationItem(Text("Applications"), "/developer/applications"),
+          ServiceNavigationItem(Text("Support"), "/devhub-support")
+        )
+    }
   }
 }
