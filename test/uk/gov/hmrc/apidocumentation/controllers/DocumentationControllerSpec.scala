@@ -243,7 +243,19 @@ class DocumentationControllerSpec
 
     "display the getting started page" in new Setup {
       verifyPageRendered(
-        pageTitle("Getting started")
+        pageTitle("Getting started"),
+        sideNavLinkRendered = false,
+        bodyContains = Seq(
+          "<h2 class=\"govuk-heading-m\">What HMRC APIs can be used for</h2>",
+          "<h2 class=\"govuk-heading-m\">Find the APIs you need</h2>",
+          "<h2 class=\"govuk-heading-m\">Test our APIs</h2>",
+          "<h2 class=\"govuk-heading-m\">Apply for production access</h2>",
+          "<h2 class=\"govuk-heading-m\">Get help and support</h2>",
+          "href=\"#apiUse\">What HMRC APIs can be used for</a>",
+          "href=\"#apiFind\">Find the APIs you need</a>",
+          "href=\"#apiTest\">Test our APIs</a>",
+          "href=\"#production\">Get access to production</a>"
+        )
       )(underTest.usingTheHubPage()(request))
     }
 
