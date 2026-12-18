@@ -15,57 +15,74 @@
  *@
 
 @import uk.gov.hmrc.apidocumentation.config._
-@import uk.gov.hmrc.apidocumentation.models._
 @import uk.gov.hmrc.apidocumentation.controllers
-@import uk.gov.hmrc.apidocumentation.views.html.include._
+@import uk.gov.hmrc.apidocumentation.models._
+@import uk.gov.hmrc.apidocumentation.views.html.partials
+@import uk.gov.hmrc.apidocumentation.views.html.templates._
 
-@this(apiMain: apiMain)
+@this(govUkWrapper: GovUkWrapper)
 
 @(pageAttributes: PageAttributes)(implicit applicationConfig: ApplicationConfig, request: Request[AnyContent], messagesProvider: MessagesProvider)
 
-@apiMain(pageAttributes) {
+@govUkWrapper(
+    pageTitle = Some(pageAttributes.title),
+    leftNav = Some(partials.sectionNavigation("Getting started", Seq(
+        SidebarLink("What HMRC APIs can be used for", "#apiUse"),
+        SidebarLink("Find the APIs you need", "#apiFind"),
+        SidebarLink("Test our APIs", "#apiTest"),
+        SidebarLink("Get access to production", "#production")
+    ))),
+    breadcrumbs = Some(pageAttributes.breadcrumbs),
+    navLinks = pageAttributes.headerLinks
+){
 
-    <h1 class="govuk-heading-l">Getting started</h1>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-5">Getting started</h1>
 
-    <section id="before-start">
-        <h2 class="govuk-heading-m">1. Before you start</h2>
-        <p class="govuk-body">Find out which <a class="govuk-link" href="/api-documentation/docs/api">APIs are available on the Developer Hub</a>.</p>
-        <p class="govuk-body"><a class="govuk-link" href="/api-documentation/docs/terms-of-use">Check our terms of use</a>.</p>
-        <p class="govuk-body"><a class="govuk-link" href="/api-documentation/docs/authorisation">Read up on authorisation</a>,
-        especially the <a class="govuk-link" href="https://oauth.net/2/" target="_blank" rel="noopener noreferrer">OAuth 2.0 specification (opens in a new tab)</a>.</p>
+    <p class="govuk-body-l">A guide for developers, business analysts, product owners, delivery leads and solution architects who want to build software using HMRC data.</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <section id="apiUse">
+        <h2 class="govuk-heading-m">What HMRC APIs can be used for</h2>
+        <p class="govuk-body">Use HMRC APIs to build software that helps customers meet their tax and customs obligations.</p>
+        <p class="govuk-body">You must not use HMRC APIs to automate or replicate HMRC online services. This includes screen scraping and automated browser interactions.</p>
+        <p class="govuk-body">Before you can access the production environment, you must agree to the <a href="@controllers.routes.DocumentationController.termsOfUsePage().url" class="govuk-link govuk-link--no-visited-state">Terms of use</a>.</p>
     </section>
 
-    <section id="register_account">
-        <h2 class="govuk-heading-m">2. Register for a developer account</h2>
-        <p class="govuk-body"><a class="govuk-link" href="/developer/registration">Register for an account</a>, activate it by email and sign in.</p>
-    </section>
-
-    <section id="test_app">
-        <h2 class="govuk-heading-m">3. Start using our APIs</h2>
-        <p class="govuk-body">To use our APIs you need to:</p>
+    <section id="apiFind">
+        <h2 class="govuk-heading-m">Find the APIs you need</h2>
+        <p class="govuk-body">Browse the <a href="@controllers.routes.FilteredDocumentationIndexController.apiListIndexPage(List.empty, List.empty).url" class="govuk-link govuk-link--no-visited-state">API documentation</a> to find the APIs you need for your software.</p>
+        <p class="govuk-body">Most APIs support a specific tax, duty or scheme. We also provide:</p>
         <ul class="govuk-list govuk-list--bullet">
-            <li><a class="govuk-link" href="/developer/applications/">create an application</a> in our test environment called the sandbox</li>
-            <li>choose which APIs you want to use</li>
-            <li>get credentials to use our APIs</li>
-            <li>test your software integrates with our APIs</li>
+            <li>APIs for creating test data</li>
+            <li>APIs that support common functionality across services, such as Agent Authorisation</li>
+        </ul>
+        <p class="govuk-body">Some APIs include supporting documentation, such as:</p>
+        <ul class="govuk-list govuk-list--bullet">
+            <li>service guides, which explain how APIs can be used to build services</li>
+            <li>roadmaps, which explain previous and upcoming changes that may affect how APIs are used</li>
         </ul>
     </section>
 
-    <section id="apply_for_production">
-        <h2 class="govuk-heading-m">4. Apply to go live on the Developer Hub</h2>
-        <p class="govuk-body">Use the Developer Hub to:</p>
-            <ul class="govuk-list govuk-list--bullet">
-                <li>add your production application</li>
-                <li>subscribe it to the APIs you want to integrate with</li>
-                <li>apply for production credentials and <a class="govuk-link" href="/api-documentation/docs/terms-of-use">agree to our terms of use</a></li>
-            </ul>
-        <p class="govuk-body">We'll check your application, which takes up to 10 working days.</p>
+    <section id="apiTest">
+        <h2 class="govuk-heading-m">Test our APIs</h2>
+        <p class="govuk-body">You can test APIs in our sandbox environment using sample data.</p>
+        <p class="govuk-body">To use the sandbox, you must <a href="/developer/registration">register for an account</a>.</p>
+        <p class="govuk-body">When you register, you can also sign up for email updates about the APIs you're interested in.</p>
     </section>
 
-    <section id="use_secure_data">
-        <h2 class="govuk-heading-m">5. Start using secure data</h2>
-        <p class="govuk-body">If your request for production access is successful, you can generate credentials and start using APIs with secure data.
-        </p>
+    <section id="production">
+        <h2 class="govuk-heading-m">Apply for production access</h2>
+        <p class="govuk-body">Before you can request production access, you must verify your organisation.</p>
+        <p class="govuk-body">When you request production access, you must:</p>
+        <ul class="govuk-list govuk-list--bullet">
+            <li>agree to the Terms of Use</li>
+            <li>successfully call the APIs you want to use and understand the responses</li>
+            <li>provide details about the software you are building</li>
+        </ul>
     </section>
+
+    <h2 class="govuk-heading-m">Get help and support</h2>
+    <p class="govuk-body">If you need help using HMRC APIs <a href="/devhub-support" class="govuk-link govuk-link--no-visited-state">contact the Developer Hub support team</a>.</p>
 
 }

@@ -24,12 +24,12 @@ import org.jsoup.nodes.Document
 import uk.gov.hmrc.apidocumentation.config.ApplicationConfig
 import uk.gov.hmrc.apidocumentation.models.{Breadcrumbs, Crumb, PageAttributes}
 import uk.gov.hmrc.apidocumentation.views.CommonViewSpec
-import uk.gov.hmrc.apidocumentation.views.html.UsingTheHubView
+import uk.gov.hmrc.apidocumentation.views.html.DevelopmentPracticesView
 
 class apiMainSpec extends CommonViewSpec {
 
   trait Setup {
-    val usingTheHubView                                   = app.injector.instanceOf[UsingTheHubView]
+    val developmentPracticesView                          = app.injector.instanceOf[DevelopmentPracticesView]
     implicit val mockApplicationConfig: ApplicationConfig = mock[ApplicationConfig]
 
     def elementExistsById(doc: Document, id: String): Boolean = doc.select(s"#$id").asScala.nonEmpty
@@ -38,7 +38,7 @@ class apiMainSpec extends CommonViewSpec {
   "htmlView" must {
     "render the page with feedback banner" in new Setup {
       val document = Jsoup.parse(
-        usingTheHubView.render(
+        developmentPracticesView.render(
           PageAttributes("testTile", Breadcrumbs(Crumb("testCrumb", "testCrumbUrl"))),
           mockApplicationConfig,
           request,
