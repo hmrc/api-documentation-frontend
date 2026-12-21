@@ -64,6 +64,7 @@ class DocumentationControllerSpec
     private lazy val namingGuidelinesView           =
       app.injector.instanceOf[NamingGuidelinesView]
     private lazy val referenceView                  = app.injector.instanceOf[ReferenceView]
+    private lazy val mtdItsaGuideView               = app.injector.instanceOf[MtdItsaGuideView]
     private lazy val apiStatusesView                = app.injector.instanceOf[ApiStatusesView]
     private lazy val termsOfUseView                 = app.injector.instanceOf[TermsOfUseView]
     private lazy val usingTheHubView                = app.injector.instanceOf[UsingTheHubView]
@@ -88,6 +89,7 @@ class DocumentationControllerSpec
       developmentPracticesView,
       namingGuidelinesView,
       referenceView,
+      mtdItsaGuideView,
       termsOfUseView,
       termsOfUseWhatYouCanExpectView,
       termsOfUseNotMeetingView,
@@ -149,6 +151,30 @@ class DocumentationControllerSpec
           "href=\"#versioning\">Versioning</a>"
         )
       )(underTest.referenceGuidePage()(request))
+    }
+
+    "display the Making Tax Digital for Income Tax guide page" in new Setup {
+      verifyPageRendered(
+        pageTitle("Building software for Making Tax Digital for Income Tax"),
+        breadcrumbs = List(homeBreadcrumb, Crumb("Guides and tutorials", controllers.routes.DocumentationController.guidesAndTutorialsPage().url)),
+        sideNavLinkRendered = false,
+        bodyContains = Seq(
+          "<h2 class=\"govuk-heading-l\" id=\"intro\">About this guide</h2>",
+          "<h2 id=\"apis\" class=\"govuk-heading-l\">The APIs and documentation you will need to use</h2>",
+          "<h2 class=\"govuk-heading-l\">The steps you will need to take</h2>",
+          "<h3 class=\"govuk-heading-m\" id=\"in-year\">What you need to build an in-year product</h3>",
+          "<h3 class=\"govuk-heading-m\" id=\"end-year\">What you need to build an end-of-year product</h3>",
+          "<h3 class=\"govuk-heading-m\" id=\"full\">What you need to build a full end-to-end product</h3>",
+          "<h3 class=\"govuk-heading-m\" id=\"additional\">What you need to build a product that supports additional information</h3>",
+          "href=\"#intro\">About this guide</a>",
+          "href=\"#apis\">The APIs and documentation you will need to use</a>",
+          "href=\"#in-year\">What you need to build an in-year product</a>",
+          "href=\"#end-year\">What you need to build an end-of-year product</a>",
+          "href=\"#full\">What you need to build a full end-to-end product</a>",
+          "href=\"#additional\">What you need to build a product that supports additional information</a>",
+          "href=\"#steps\">The steps you will need to take</a>"
+        )
+      )(underTest.mtdItsaGuidePage()(request))
     }
 
     "display the guides and tutorials page" in new Setup {

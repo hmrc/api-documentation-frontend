@@ -75,6 +75,8 @@ class IndexViewSpec extends CommonViewSpec {
       document.select("a.app-card h2").get(1).text() shouldBe "API documentation"
       document.select("a.app-card").get(2).attr("href") shouldBe routes.DocumentationController.guidesAndTutorialsPage().url
       document.select("a.app-card h2").get(2).text() shouldBe "Guides and tutorials"
+      document.select("a.app-card").get(3).attr("href") shouldBe routes.DocumentationController.mtdItsaGuidePage().url
+      document.select("a.app-card h2").get(3).text() shouldBe "Making Tax Digital for Income Tax"
     }
   }
 }
